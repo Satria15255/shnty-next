@@ -1,0 +1,34 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+export async function placeOrder(_: string, form: FormData) {
+  const supabase = await createClient();
+  const text = (key: string) => String(form.get(key) ?? "");
+  const { data, error } = await supabase.rpc("place_order", {
+    p_name: text("name"),
+    p_phone: text("phone"),
+    p_address: text("address"),
+    p_shipping: text("shipping"),
+    p_payment: text("payment"),
+    p_voucher: text("voucher"),
+    p_message: text("message"),
+  });
+  if (error) return error.message;
+  revalidatePath("/cart");
+  redirect(`/orders/${data}`);
+}
+
+export async function payOrder(_: string, form: FormData) {
+  const supabase = await createClient();
+  const id = String(form.get("id"));
+  const { error } = await supabase.rpc("pay_order", {
+    p_order: id,
+    p_provider: String(form.get("provider")),
+  });
+  if (error) return error.message;
+  revalidatePath(`/orders/${id}`);
+  return "";
+}

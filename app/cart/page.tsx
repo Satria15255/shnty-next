@@ -40,6 +40,7 @@ export default async function CartPage() {
             ))}
           </ul>
           <p className="mt-4 text-right text-xl font-bold">Total: ${total.toFixed(2)}</p>
+          <Link href="/checkout" className="mt-4 block border p-2 text-center">Checkout</Link>
         </>
       )}
     </main>
