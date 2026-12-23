@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { formatPrice, getPrice, getProduct } from "@/lib/products";
+import AddToCart from "./AddToCart";
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -19,13 +20,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         </p>
         <p>{product.description}</p>
         <p>{[product.material, product.color].filter(Boolean).join(" · ")}</p>
-        <ul className="flex flex-wrap gap-2">
-          {product.product_variants.map((v) => (
-            <li key={v.size} className={`border px-3 py-1 ${v.stock === 0 ? "opacity-40" : ""}`}>
-              {v.size} ({v.stock})
-            </li>
-          ))}
-        </ul>
+        <AddToCart productId={product.id} variants={product.product_variants} />
       </div>
     </main>
   );
