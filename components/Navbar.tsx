@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Menu, ShoppingBag, UserRound, X } from "lucide-react";
+import { Heart, LogOut, Menu, ShoppingBag, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { logout } from "@/app/auth-actions";
@@ -34,9 +34,10 @@ export default function Navbar({ loggedIn, count }: { loggedIn: boolean; count: 
         </div>
         <Link href="/" className="font-moda text-2xl tracking-[0.3em] md:text-4xl">SHNTY</Link>
         <div className="flex items-center justify-end gap-4">
-          <Link href={loggedIn ? "/orders" : "/login"} aria-label={loggedIn ? "Pesanan" : "Login"}>
+          <Link href={loggedIn ? "/account" : "/login"} aria-label={loggedIn ? "Akun" : "Login"}>
             <UserRound />
           </Link>
+          <Link href="/favorites" aria-label="Favorit"><Heart /></Link>
           <Link href="/cart" aria-label={`Cart, ${count} item`} className="relative">
             <ShoppingBag />
             {count > 0 && (

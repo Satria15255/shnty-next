@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { formatPrice, getPrice, getProduct } from "@/lib/products";
+import FavoriteButton from "@/app/favorites/FavoriteButton";
 import AddToCart from "./AddToCart";
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -21,6 +22,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <p>{product.description}</p>
         <p>{[product.material, product.color].filter(Boolean).join(" · ")}</p>
         <AddToCart productId={product.id} variants={product.product_variants} />
+        <FavoriteButton productId={product.id} />
       </div>
     </main>
   );
