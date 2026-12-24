@@ -11,16 +11,19 @@ export type Product = {
   color: string | null;
   image: string;
   description: string;
+  is_best_seller: boolean;
   product_variants: { size: string; stock: number }[];
   daily_discounts: { discount_percent: number; expires_at: string }[];
 };
 
 const SELECT = "*, product_variants(size, stock), daily_discounts(discount_percent, expires_at)";
 
-export async function getProducts(category?: string) {
+export async function getProducts(category?: string, q?: string, type?: string) {
   const supabase = await createClient();
   let query = supabase.from("products").select(SELECT).order("created_at", { ascending: false });
   if (category) query = query.eq("category", category);
+  if (type) query = query.eq("type", type);
+  if (q) query = query.ilike("name", `%${q.slice(0, 50).replace(/[\\%_]/g, "\\$&")}%`);
   const { data, error } = await query;
   if (error) throw new Error(error.message);
   return data as Product[];
