@@ -19,15 +19,15 @@ export default function AddToCart({
       <input type="hidden" name="quantity" value="1" />
       <div className="flex flex-wrap gap-2">
         {variants.map((v) => (
-          <label key={v.size} className={`border px-3 py-1 ${v.stock === 0 ? "opacity-40" : ""}`}>
-            <input type="radio" name="size" value={v.size} required disabled={v.stock === 0} /> {v.size} ({v.stock})
+          <label key={v.size} className={`cursor-pointer rounded-md border px-4 py-2 text-sm has-checked:bg-black has-checked:text-white ${v.stock === 0 ? "opacity-40" : ""}`}>
+            <input className="sr-only" type="radio" name="size" value={v.size} required disabled={v.stock === 0} /> {v.size} ({v.stock})
           </label>
         ))}
       </div>
-      <button disabled={pending || soldOut} className="border p-2">
+      <button disabled={pending || soldOut} className="btn">
         {soldOut ? "Stok habis" : pending ? "Memproses..." : "Add to cart"}
       </button>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status" className="alert">{message}</p>}
     </form>
   );
 }

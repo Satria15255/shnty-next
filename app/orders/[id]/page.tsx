@@ -17,8 +17,8 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   if (!order) notFound();
 
   return (
-    <main className="mx-auto max-w-lg p-4">
-      <h1 className="text-2xl font-bold">Pesanan</h1>
+    <main className="mx-auto panel mx-auto max-w-lg">
+      <h1 className="title">Pesanan</h1>
       <p>Status: {order.status} · Pembayaran: {order.payment_status}</p>
       <ul className="my-4">
         {order.transaction_items.map((i: { id: string; name: string; size: string; quantity: number; subtotal: number }) => (

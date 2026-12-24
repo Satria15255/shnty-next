@@ -16,12 +16,12 @@ export default async function OrdersPage() {
   if (error) throw new Error(error.message);
 
   return (
-    <main className="mx-auto max-w-2xl p-4">
-      <h1 className="text-2xl font-bold">Riwayat Pesanan</h1>
+    <main className="mx-auto max-w-2xl px-4">
+      <h1 className="title">Riwayat Pesanan</h1>
       {orders.length === 0 && <p className="mt-4">Belum ada pesanan.</p>}
-      <ul>
+      <ul className="flex flex-col gap-4">
         {orders.map((o) => (
-          <li key={o.id} className="border-b py-4">
+          <li key={o.id} className="panel">
             <Link href={`/orders/${o.id}`} className="underline">
               {new Date(o.created_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" })}
             </Link>

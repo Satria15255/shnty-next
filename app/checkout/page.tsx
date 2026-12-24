@@ -13,8 +13,8 @@ export default async function CheckoutPage() {
   const total = items.reduce((s, i) => s + Number(i.final_price) * i.quantity, 0);
 
   return (
-    <main className="mx-auto max-w-lg p-4">
-      <h1 className="text-2xl font-bold">Checkout</h1>
+    <main className="mx-auto max-w-lg px-4">
+      <h1 className="title">Checkout</h1>
       <p>Perkiraan total: ${total.toFixed(2)} (harga dan voucher dihitung saat pesanan dibuat)</p>
       <CheckoutForm
         defaults={{

@@ -18,10 +18,10 @@ export default function OrderActions({ id, status }: { id: string; status: strin
     >
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="intent" value={canCancel ? "cancel" : "confirm"} />
-      <button disabled={pending} className="border px-3 py-1">
+      <button disabled={pending} className="btn-outline">
         {canCancel ? "Batalkan" : "Pesanan diterima"}
       </button>
-      {message && <p role="alert">{message}</p>}
+      {message && <p role="alert" className="alert">{message}</p>}
     </form>
   );
 }

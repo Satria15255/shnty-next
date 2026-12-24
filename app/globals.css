@@ -11,3 +11,12 @@ body {
   background: #fff;
   color: #0c0c0c;
 }
+
+@layer components {
+  .title { @apply mb-6 font-moda text-3xl md:text-4xl; }
+  .input { @apply w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-black; }
+  .btn { @apply cursor-pointer rounded-md bg-[#0c0c0c] px-5 py-3 text-center text-sm font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-outline { @apply cursor-pointer rounded-md border border-black px-5 py-2 text-sm transition hover:bg-black hover:text-white disabled:opacity-50; }
+  .alert { @apply rounded-md bg-gray-100 px-4 py-2 text-sm; }
+  .panel { @apply rounded-xl border border-gray-200 p-5; }
+}

@@ -9,11 +9,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const { percent, final } = getPrice(product);
 
   return (
-    <main className="mx-auto grid max-w-5xl gap-8 p-4 md:grid-cols-2">
-      <img src={product.image} alt={product.name} className="w-full object-cover" />
-      <div className="flex flex-col gap-3">
+    <main className="mx-auto grid max-w-5xl gap-10 px-4 md:grid-cols-2">
+      <img src={product.image} alt={product.name} className="aspect-[3/4] w-full bg-gray-100 object-cover" />
+      <div className="flex flex-col gap-4 md:sticky md:top-32 md:self-start">
         <p className="opacity-60">{product.brand}</p>
-        <h1 className="text-3xl font-bold">{product.name}</h1>
+        <h1 className="font-moda text-4xl">{product.name}</h1>
         <p className="text-xl">
           {formatPrice(final)}
           {percent > 0 && <s className="ml-2 opacity-60">{formatPrice(Number(product.price))}</s>}

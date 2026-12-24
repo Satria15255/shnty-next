@@ -26,8 +26,8 @@ export default async function CartPage() {
   const total = items.reduce((sum, i) => sum + Number(i.final_price) * i.quantity, 0);
 
   return (
-    <main className="mx-auto max-w-2xl p-4">
-      <h1 className="text-2xl font-bold">Cart</h1>
+    <main className="mx-auto max-w-3xl px-4">
+      <h1 className="title">Cart</h1>
       {items.length === 0 ? (
         <p className="mt-4">
           Keranjang kosong. <Link href="/products" className="underline">Lihat produk</Link>
@@ -40,7 +40,7 @@ export default async function CartPage() {
             ))}
           </ul>
           <p className="mt-4 text-right text-xl font-bold">Total: ${total.toFixed(2)}</p>
-          <Link href="/checkout" className="mt-4 block border p-2 text-center">Checkout</Link>
+          <Link href="/checkout" className="btn mt-4 block">Checkout</Link>
         </>
       )}
     </main>

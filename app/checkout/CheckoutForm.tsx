@@ -11,7 +11,7 @@ export default function CheckoutForm({ defaults }: { defaults: { name: string; p
     name,
     value: v[name],
     onChange: (e: { target: { value: string } }) => setV({ ...v, [name]: e.target.value }),
-    className: "border p-2",
+    className: "input",
   });
 
   return (
@@ -30,8 +30,8 @@ export default function CheckoutForm({ defaults }: { defaults: { name: string; p
       </select>
       <input {...field("voucher")} placeholder="Kode voucher (opsional)" />
       <textarea {...field("message")} placeholder="Catatan (opsional)" />
-      {message && <p role="alert">{message}</p>}
-      <button disabled={pending} className="border p-2">{pending ? "Memproses..." : "Buat pesanan"}</button>
+      {message && <p role="alert" className="alert">{message}</p>}
+      <button disabled={pending} className="btn">{pending ? "Memproses..." : "Buat pesanan"}</button>
     </form>
   );
 }

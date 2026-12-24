@@ -9,12 +9,12 @@ export default function PayForm({ id }: { id: string }) {
   return (
     <form action={action} className="mt-4 flex gap-2">
       <input type="hidden" name="id" value={id} />
-      <select name="provider" aria-label="Provider" className="border p-2">
+      <select name="provider" aria-label="Provider" className="input">
         <option>Visa</option>
         <option>Mastercard</option>
       </select>
-      <button disabled={pending} className="border p-2">Bayar</button>
-      {message && <p role="alert">{message}</p>}
+      <button disabled={pending} className="btn">Bayar</button>
+      {message && <p role="alert" className="alert">{message}</p>}
     </form>
   );
 }
