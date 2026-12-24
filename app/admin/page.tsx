@@ -1,12 +1,5 @@
-import { logout } from "@/app/auth-actions";
+import { redirect } from "next/navigation";
 
 export default function AdminPage() {
-  return (
-    <main className="p-8">
-      <h1 className="title">Admin</h1>
-      <form action={logout}>
-        <button className="mt-4 border p-2">Logout</button>
-      </form>
-    </main>
-  );
+  redirect("/admin/products");
 }
