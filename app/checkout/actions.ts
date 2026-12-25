@@ -15,6 +15,8 @@ export async function placeOrder(_: string, form: FormData) {
     p_payment: text("payment"),
     p_voucher: text("voucher"),
     p_message: text("message"),
+    p_product: text("product") || null,
+    p_size: text("size") || null,
   });
   if (error) return error.message;
   updateTag("products");

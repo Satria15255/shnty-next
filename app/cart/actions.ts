@@ -21,7 +21,6 @@ async function setItem(form: FormData, add: boolean) {
 
 export async function addToCart(_: string, form: FormData) {
   const error = await setItem(form, true);
-  if (!error && form.get("intent") === "checkout") redirect("/checkout");
   return error || "Masuk keranjang.";
 }
 
