@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -17,6 +17,7 @@ export async function placeOrder(_: string, form: FormData) {
     p_message: text("message"),
   });
   if (error) return error.message;
+  updateTag("products");
   revalidatePath("/cart");
   redirect(`/orders/${data}`);
 }
@@ -29,6 +30,7 @@ export async function payOrder(_: string, form: FormData) {
     p_provider: String(form.get("provider")),
   });
   if (error) return error.message;
+  updateTag("products");
   revalidatePath(`/orders/${id}`);
   return "";
 }

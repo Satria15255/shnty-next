@@ -1,7 +1,7 @@
 "use server";
 
 import { createHash } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -62,6 +62,7 @@ export async function saveProduct(_: string, f: FormData) {
   if (error) return error.message;
   const variants = await supabase.rpc("set_variants", { p_product: data.id, p_stock: stock });
   if (variants.error) return variants.error.message;
+  updateTag("products");
   revalidatePath("/admin/products");
   redirect("/admin/products");
 }
@@ -70,6 +71,7 @@ export async function deleteProduct(f: FormData) {
   const supabase = await admin();
   const { error } = await supabase.from("products").delete().eq("id", String(f.get("id")));
   if (error) throw new Error(error.message);
+  updateTag("products");
   revalidatePath("/admin/products");
 }
 
@@ -80,5 +82,6 @@ export async function setStatus(f: FormData) {
     p_status: String(f.get("status")),
   });
   if (error) throw new Error(error.message);
+  updateTag("products");
   revalidatePath("/admin/orders");
 }

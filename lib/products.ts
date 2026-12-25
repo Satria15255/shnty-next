@@ -1,4 +1,11 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
+import { cacheLife, cacheTag } from "next/cache";
+
+// Data katalog bersifat publik: client tanpa cookie, aman di-cache bersama
+const publicClient = () =>
+  createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+    auth: { persistSession: false },
+  });
 
 export type Product = {
   id: string;
@@ -19,8 +26,11 @@ export type Product = {
 const SELECT = "*, product_variants(size, stock), daily_discounts(discount_percent, expires_at)";
 
 export async function getProducts(category?: string, q?: string, type?: string) {
-  const supabase = await createClient();
-  let query = supabase.from("products").select(SELECT).order("created_at", { ascending: false });
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products");
+  const supabase = publicClient();
+  let query = supabase.from("products").select(SELECT).gt("daily_discounts.expires_at", new Date().toISOString()).order("created_at", { ascending: false });
   if (category) query = query.eq("category", category);
   if (type) query = query.eq("type", type);
   if (q) query = query.ilike("name", `%${q.slice(0, 50).replace(/[\\%_]/g, "\\$&")}%`);
@@ -30,14 +40,16 @@ export async function getProducts(category?: string, q?: string, type?: string) 
 }
 
 export async function getProduct(id: string) {
-  const supabase = await createClient();
-  const { data } = await supabase.from("products").select(SELECT).eq("id", id).maybeSingle();
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("products");
+  const supabase = publicClient();
+  const { data } = await supabase.from("products").select(SELECT).eq("id", id).gt("daily_discounts.expires_at", new Date().toISOString()).maybeSingle();
   return data as Product | null;
 }
 
 export function getPrice(p: Product) {
-  const discount = p.daily_discounts.find((d) => new Date(d.expires_at) > new Date());
-  const percent = Number(discount?.discount_percent ?? 0);
+  const percent = Number(p.daily_discounts[0]?.discount_percent ?? 0);
   return { percent, final: Number(p.price) * (1 - percent / 100) };
 }
 

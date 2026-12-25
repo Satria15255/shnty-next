@@ -7,10 +7,11 @@ const categories = ["Man", "Woman", "Unisex", "Accessories"];
 export default async function ProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string; type?: string; sort?: string }>;
+  searchParams: Promise<{ category?: string; q?: string; type?: string; sort?: string; discount?: string }>;
 }) {
-  const { category, q, type, sort } = await searchParams;
-  const products = await getProducts(category, q, type);
+  const { category, q, type, sort, discount } = await searchParams;
+  let products = await getProducts(category, q, type);
+  if (discount === "true") products = products.filter((p) => getPrice(p).percent > 0);
   if (sort === "low") products.sort((a, b) => getPrice(a).final - getPrice(b).final);
   if (sort === "high") products.sort((a, b) => getPrice(b).final - getPrice(a).final);
 

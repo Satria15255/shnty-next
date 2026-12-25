@@ -1,46 +1,117 @@
 import Link from "next/link";
+import Countdown from "@/components/Countdown";
 import ProductGrid from "@/components/ProductGrid";
-import { getPrice, getProducts, type Product } from "@/lib/products";
+import { getPrice, getProducts } from "@/lib/products";
 
-function Section({ title, products }: { title: string; products: Product[] }) {
-  if (!products.length) return null;
-  return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-12">
-      <h2 className="title text-center">{title}</h2>
-      <ProductGrid products={products} />
-    </section>
-  );
-}
+const collections = ["Man", "Woman", "Accessories", "Unisex"];
+const discover = [
+  ["discover1", "Explore the Man Collection", "/products?category=Man"],
+  ["discover2", "Check out today's Discounted products.", "/products?discount=true"],
+];
 
 export default async function HomePage() {
-  const products = await getProducts(); // sudah urut dari yang terbaru
+  const products = await getProducts();
+  const discounted = products.filter((p) => getPrice(p).percent > 0);
+  const best = products.filter((p) => p.is_best_seller).slice(0, 4);
 
   return (
     <main className="-mt-6">
       <section className="relative">
-        <div className="grid h-[36rem] grid-cols-2">
-          <img src="/homeSection/heroImages.jpg" alt="" className="h-full min-h-0 w-full object-cover object-bottom" />
-          <img src="/homeSection/heroImages2.jpg" alt="" className="h-full min-h-0 w-full object-cover object-bottom" />
+        <div className="grid h-[36rem] grid-cols-2 xl:h-screen">
+          <img fetchPriority="high" src="/homeSection/heroImages.webp" alt="" className="h-full min-h-0 w-full object-cover object-bottom" />
+          <img fetchPriority="high" src="/homeSection/heroImages2.webp" alt="" className="h-full min-h-0 w-full object-cover object-bottom" />
         </div>
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/30 p-4 text-center text-white">
-          <span>New Collection</span>
-          <h1 className="max-w-3xl font-moda text-3xl md:text-6xl">Looking Elegant in Simplicity Every Day</h1>
-          <Link href="/products" className="mt-3 rounded-md bg-white px-6 py-3 text-sm text-black">Shop Now</Link>
+          <span className="text-sm lg:text-lg">New Collection</span>
+          <h1 className="max-w-4xl font-moda text-2xl xl:text-4xl 2xl:text-6xl">Looking Elegant in Simplicity Every Day</h1>
+          <p className="hidden max-w-sm xl:block">The Women’s Collection features modern cuts that are comfortable to wear.</p>
+          <Link href="/products" className="mt-3 border border-white px-6 py-3 text-sm transition hover:bg-white hover:text-black">EXPLORE COLLECTION →</Link>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 py-12 md:grid-cols-4">
-        {["Man", "Woman", "Unisex", "Accessories"].map((c) => (
-          <Link key={c} href={`/products?category=${c}`} className="relative">
-            <img src={`/collection/${c.toLowerCase()}.png`} alt="" className="aspect-[3/4] w-full object-cover" />
-            <span className="absolute bottom-3 left-3 rounded bg-white px-3 py-1 text-sm">{c}</span>
-          </Link>
+      <section className="px-2 py-12">
+        <div className="text-center">
+          <h2 className="text-lg font-semibold lg:text-3xl">Featured Collection</h2>
+          <p className="text-sm text-gray-500">Explore styles that reflect your unique identity.</p>
+        </div>
+        <div className="mx-auto mt-4 flex gap-2 overflow-x-auto pb-4 2xl:max-w-4/5">
+          {collections.map((c) => (
+            <Link key={c} href={`/products?category=${c}`} className="relative h-[30rem] w-80 shrink-0 xl:w-auto xl:flex-1">
+              <img src={`/collection/${c.toLowerCase()}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <span className="absolute bottom-4 left-4 flex w-4/5 justify-between bg-white p-4 text-sm font-semibold">{c} Collection <span>›</span></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-4 px-2 py-16 md:grid-cols-2">
+        {discover.map(([img, title, href]) => (
+          <div key={img} className="relative h-80 xl:h-[30rem]">
+            <img src={`/homeSection/${img}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 flex flex-col justify-between bg-black/20 p-6">
+              <span className="self-end rounded-sm bg-white p-2 text-xs font-bold">30% OFF</span>
+              <div className="flex flex-col items-start gap-3">
+                <h3 className="text-3xl text-white">{title}</h3>
+                <Link href={href} className="bg-white px-4 py-2 font-semibold transition hover:bg-black hover:text-white">Shop Now →</Link>
+              </div>
+            </div>
+          </div>
         ))}
       </section>
 
-      <Section title="Best Seller" products={products.filter((p) => p.is_best_seller).slice(0, 4)} />
-      <Section title="Discounts Today" products={products.filter((p) => getPrice(p).percent > 0).slice(0, 8)} />
-      <Section title="New Arrival" products={products.slice(0, 8)} />
+      {best.length > 0 && (
+        <section className="mx-auto mb-12 px-2 md:px-7 2xl:max-w-4/5">
+          <header className="flex items-center justify-between py-4">
+            <h2 className="border-b border-yellow-600 py-2 font-montserrat font-semibold lg:text-2xl">Best Deals</h2>
+            <Link href="/products" className="border-b font-ysabeau text-gray-700">View Collection</Link>
+          </header>
+          <ProductGrid products={best} />
+        </section>
+      )}
+
+      <section className="flex flex-col xl:flex-row">
+        <div className="relative h-[36rem] flex-1">
+          <img src="/homeSection/discountImage.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/40 p-4 text-center text-white">
+            <span>Daily Discount</span>
+            <h2 className="font-moda text-4xl xl:text-6xl">Save 30% on Today’s Picks</h2>
+            <p className="max-w-lg text-sm">The discounted collection is updated every 24 hours—pick your favorites before it changes.</p>
+            {discounted[0] && <Countdown expiresAt={discounted[0].daily_discounts[0].expires_at} />}
+            <Link href="/products?discount=true" className="border border-white px-7 py-4 text-sm font-semibold transition hover:bg-white hover:text-black">SHOP THE DROP →</Link>
+          </div>
+        </div>
+        {discounted.length > 0 && (
+          <aside className="hidden w-1/3 bg-[#F1EEEA] p-4 xl:block">
+            <p className="border-b border-gray-400 pb-3 text-lg text-gray-700">Other Discount Products</p>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              {discounted.slice(0, 4).map((p) => (
+                <Link key={p.id} href={`/products/${p.id}`}>
+                  <img src={p.image} alt={p.name} loading="lazy" className="h-48 w-full object-cover" />
+                  <p className="mt-1 text-sm">{p.name}</p>
+                </Link>
+              ))}
+            </div>
+          </aside>
+        )}
+      </section>
+
+      <section className="px-2 pt-12 pb-8 2xl:mx-auto 2xl:max-w-4/5">
+        <header className="mb-4 text-center">
+          <h2 className="text-lg font-semibold lg:text-3xl">New Arrivals</h2>
+          <p className="text-sm text-gray-500 lg:text-lg">Discover the latest pieces, curated for your everyday style.</p>
+        </header>
+        <ProductGrid products={products.slice(0, 8)} />
+        <p className="py-4 text-center">
+          <Link href="/products" className="border-b border-gray-700 font-ysabeau text-gray-700">View All</Link>
+        </p>
+      </section>
+
+      <section className="flex min-h-120 flex-col items-center justify-center gap-4 px-4 text-center">
+        <h2 className="text-6xl">Join Us!</h2>
+        <p className="max-w-2xl text-sm">Receive news on the latest releases and exclusive offers directly in your email, and get early access to new collections and member-only promotions.</p>
+        <input type="email" placeholder="Our Email..." aria-label="Email" className="input !w-4/5 max-w-md" />
+        <button type="button" className="btn">Subscribe</button>
+      </section>
     </main>
   );
 }
