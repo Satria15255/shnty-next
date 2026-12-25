@@ -19,18 +19,33 @@ export async function getMyOrder(id: string) {
 
 export function OrderItems({ items }: { items: { id: string; name: string; image: string; size: string; quantity: number; subtotal: number }[] }) {
   return (
-    <ul>
+    <ul className="mt-1 border-t">
       {items.map((i) => (
-        <li key={i.id} className="flex gap-3 border-b py-3 text-sm">
-          <img src={i.image} alt="" className="h-20 w-16 rounded object-cover" />
+        <li key={i.id} className="flex items-center gap-4 border-b border-gray-300 py-3">
+          <img src={i.image} alt="" className="h-24 w-16 rounded object-cover md:w-20" />
           <div className="flex-1">
-            <p className="font-medium">{i.name}</p>
-            <p>Size : {i.size} × {i.quantity}</p>
+            <p className="font-semibold lg:text-xl">{i.name}</p>
+            <p className="flex gap-8 font-ysabeau text-sm md:text-lg">
+              <span>Size : <b>{i.size}</b></span>
+              <span>Qty : <b>{i.quantity}</b></span>
+            </p>
           </div>
-          <p>${Number(i.subtotal).toFixed(2)}</p>
+          <p className="font-semibold text-yellow-500 md:text-xl">${(Number(i.subtotal) / i.quantity).toFixed(2)}</p>
         </li>
       ))}
     </ul>
+  );
+}
+
+export const money = (n: number) => `$${Number(n).toFixed(2)}`;
+export const dateTime = (d: string) => new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Jakarta" });
+
+export function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <p className="flex justify-between gap-4">
+      <span>{label}</span>
+      <span className="text-right break-all">{children}</span>
+    </p>
   );
 }
 

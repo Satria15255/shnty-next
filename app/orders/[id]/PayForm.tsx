@@ -1,20 +1,33 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { payOrder } from "@/app/checkout/actions";
 
 export default function PayForm({ id }: { id: string }) {
   const [message, action, pending] = useActionState(payOrder, "");
+  const [provider, setProvider] = useState("Visa");
 
   return (
-    <form action={action} className="mt-4 flex gap-2">
+    <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="id" value={id} />
-      <select name="provider" aria-label="Provider" className="input">
-        <option>Visa</option>
-        <option>Mastercard</option>
-      </select>
-      <button disabled={pending} className="btn">Bayar</button>
+      <input type="hidden" name="provider" value={provider} />
+      <p className="text-lg font-semibold">Payment Method</p>
+      <div className="grid grid-cols-2 gap-2">
+        {["Visa", "Mastercard"].map((p) => (
+          <button key={p} type="button" aria-pressed={p === provider} onClick={() => setProvider(p)} className={p === provider ? "btn" : "btn-outline"}>{p}</button>
+        ))}
+      </div>
+      <p className="alert">Simulasi pembayaran. Isi dengan data karangan, bukan kartu asli.</p>
+      {/* Tanpa atribut name: data kartu tidak pernah dikirim ke server */}
+      <input placeholder="Card Name" aria-label="Card Name" required autoComplete="off" className="input" />
+      <input placeholder="Card Number" aria-label="Card Number" required inputMode="numeric" maxLength={19} autoComplete="off" className="input" />
+      <div className="grid grid-cols-3 gap-2">
+        <input placeholder="MM" aria-label="Expired Month" required maxLength={2} autoComplete="off" className="input" />
+        <input placeholder="YY" aria-label="Expired Year" required maxLength={2} autoComplete="off" className="input" />
+        <input placeholder="CVV" aria-label="CVV" type="password" required maxLength={4} autoComplete="off" className="input" />
+      </div>
       {message && <p role="alert" className="alert">{message}</p>}
+      <button disabled={pending} className="btn">{pending ? "Memproses..." : "Pay Now"}</button>
     </form>
   );
 }
