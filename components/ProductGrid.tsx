@@ -10,6 +10,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
         return (
           <Link key={p.id} href={`/products/${p.id}`} className="group">
             <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
+              {p.is_best_seller && <span className="absolute top-2 right-2 z-10 bg-black px-2 py-1 text-xs text-white">Best Seller</span>}
               {percent > 0 && <span className="absolute top-2 left-2 z-10 bg-red-500 px-2 py-1 text-xs text-white">-{percent}%</span>}
               <Image src={p.image} alt={p.name} fill sizes="(min-width: 1024px) 25vw, 50vw" unoptimized={!p.image.startsWith("https://res.cloudinary.com/")} className="object-cover transition duration-500 group-hover:scale-105" />
             </div>

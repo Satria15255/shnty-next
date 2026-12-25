@@ -20,7 +20,9 @@ async function setItem(form: FormData, add: boolean) {
 }
 
 export async function addToCart(_: string, form: FormData) {
-  return (await setItem(form, true)) || "Masuk keranjang.";
+  const error = await setItem(form, true);
+  if (!error && form.get("intent") === "checkout") redirect("/checkout");
+  return error || "Masuk keranjang.";
 }
 
 export async function updateQuantity(_: string, form: FormData) {

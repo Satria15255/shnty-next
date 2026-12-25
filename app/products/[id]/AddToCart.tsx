@@ -20,10 +20,11 @@ export default function AddToCart({
       <div className="flex flex-wrap gap-2">
         {variants.map((v) => (
           <label key={v.size} className={`cursor-pointer rounded-md border px-4 py-2 text-sm has-checked:bg-black has-checked:text-white ${v.stock === 0 ? "opacity-40" : ""}`}>
-            <input className="sr-only" type="radio" name="size" value={v.size} required disabled={v.stock === 0} /> {v.size} ({v.stock})
+            <input className="sr-only" type="radio" name="size" value={v.size} required disabled={v.stock === 0} /> {v.size} <span className="text-xs opacity-60">· Stock Left {v.stock}</span>
           </label>
         ))}
       </div>
+      <button name="intent" value="checkout" disabled={pending || soldOut} className="btn-outline">Checkout</button>
       <button disabled={pending || soldOut} className="btn">
         {soldOut ? "Stok habis" : pending ? "Memproses..." : "Add to cart"}
       </button>
