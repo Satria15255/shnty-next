@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useState } from "react";
-import { placeOrder } from "./actions";
+import { placeOrder, previewVoucher } from "./actions";
 
 export default function CheckoutForm({
   defaults,
@@ -15,6 +15,7 @@ export default function CheckoutForm({
   const [message, action, pending] = useActionState(placeOrder, "");
   // state supaya isian tidak hilang kalau ada error
   const [v, setV] = useState({ ...defaults, shipping: "JNE", payment: "Cash on Delivery", voucher: "", message: "" });
+  const [preview, setPreview] = useState<{ code: string; error?: string; discount?: number; total?: number }>();
   const field = (name: keyof typeof v) => ({
     name,
     value: v[name],
@@ -38,7 +39,15 @@ export default function CheckoutForm({
         <option>Cash on Delivery</option>
         <option>Transfer</option>
       </select>
-      <input {...field("voucher")} placeholder="Kode voucher (opsional)" />
+      <div className="flex gap-2">
+        <input {...field("voucher")} placeholder="Kode voucher (opsional)" />
+        <button type="button" className="btn-outline" disabled={!v.voucher.trim()} onClick={async () => setPreview({ code: v.voucher, ...(await previewVoucher(v.voucher, productId ?? "", size ?? "")) })}>Apply</button>
+      </div>
+      {preview?.code === v.voucher && (
+        <p role="status" className="alert">
+          {preview.error ?? `Voucher Used: ${preview.code.toUpperCase()} · hemat $${preview.discount!.toFixed(2)} · Total Price: $${preview.total!.toFixed(2)}`}
+        </p>
+      )}
       <textarea {...field("message")} placeholder="Catatan (opsional)" />
       {message && <p role="alert" className="alert">{message}</p>}
       <button disabled={pending} className="btn">{pending ? "Memproses..." : "Buat pesanan"}</button>

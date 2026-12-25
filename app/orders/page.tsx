@@ -3,22 +3,34 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import OrderActions from "./OrderActions";
 
-export default async function OrdersPage() {
+const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Completed", "Cancelled", "Expired"];
+
+export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  const { status } = await searchParams;
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getClaims();
   if (!auth) redirect("/login");
 
-  const { data: orders, error } = await supabase
+  let query = supabase
     .from("transactions")
-    .select("id, status, payment_status, final_price, total_products, created_at")
+    .select("id, status, payment_status, final_price, total_products, created_at, transaction_items(id, name, image, size, quantity)")
     .eq("user_id", auth.claims.sub)
     .order("created_at", { ascending: false });
+  if (status) query = query.eq("status", status);
+  const { data: orders, error } = await query;
   if (error) throw new Error(error.message);
 
   return (
     <main className="mx-auto max-w-2xl px-4">
       <h1 className="title">Riwayat Pesanan</h1>
-      {orders.length === 0 && <p className="mt-4">Belum ada pesanan.</p>}
+      <nav className="mb-6 flex gap-2 overflow-x-auto">
+        {["", ...statuses].map((s) => (
+          <Link key={s} href={s ? `/orders?status=${s}` : "/orders"} className={(status ?? "") === s ? "btn !py-2" : "btn-outline"}>{s || "All"}</Link>
+        ))}
+      </nav>
+      {orders.length === 0 && (
+        <p className="py-10 text-center">Oops!! It looks like you haven’t ordered anything yet. <Link href="/products" className="underline">View More</Link></p>
+      )}
       <ul className="flex flex-col gap-4">
         {orders.map((o) => (
           <li key={o.id} className="panel">
@@ -31,6 +43,14 @@ export default async function OrdersPage() {
             <p>
               {o.status} · {o.payment_status}
             </p>
+            <ul className="my-3 flex flex-col gap-2">
+              {o.transaction_items.map((i) => (
+                <li key={i.id} className="flex items-center gap-3 text-sm">
+                  <img src={i.image ?? ""} alt="" className="h-16 w-12 rounded object-cover" />
+                  {i.name} ({i.size}) × {i.quantity}
+                </li>
+              ))}
+            </ul>
             <OrderActions id={o.id} status={o.status} />
           </li>
         ))}

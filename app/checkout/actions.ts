@@ -21,7 +21,7 @@ export async function placeOrder(_: string, form: FormData) {
   if (error) return error.message;
   updateTag("products");
   revalidatePath("/cart");
-  redirect(`/orders/${data}`);
+  redirect(`/success-order/${data}`);
 }
 
 export async function payOrder(_: string, form: FormData) {
@@ -34,5 +34,16 @@ export async function payOrder(_: string, form: FormData) {
   if (error) return error.message;
   updateTag("products");
   revalidatePath(`/orders/${id}`);
-  return "";
+  redirect(`/payment-success/${id}`);
+}
+
+export async function previewVoucher(code: string, product: string, size: string) {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("preview_order", {
+    p_voucher: code,
+    p_product: product || null,
+    p_size: size || null,
+  });
+  if (error) return { error: error.message };
+  return { discount: Number(data.discount), total: Number(data.total) };
 }

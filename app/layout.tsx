@@ -3,6 +3,7 @@ import { Bodoni_Moda, DM_Sans, Montserrat, Ysabeau_Office } from "next/font/goog
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import SiteChrome from "@/components/SiteChrome";
 import "./globals.css";
 
 const dm = DM_Sans({ variable: "--font-dm", subsets: ["latin"] });
@@ -19,11 +20,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${dm.variable} ${bodoni.variable} ${ysa.variable} ${mont.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Suspense fallback={<div className="h-24 bg-[#0c0c0c]" />}>
-          <Header />
+        <Suspense fallback={null}>
+          <SiteChrome>
+            <Suspense fallback={<div className="h-24 bg-[#0c0c0c]" />}>
+              <Header />
+            </Suspense>
+          </SiteChrome>
         </Suspense>
         <div className="flex-1 py-6">{children}</div>
-        <Footer />
+        <Suspense fallback={null}>
+          <SiteChrome>
+            <Footer />
+          </SiteChrome>
+        </Suspense>
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { logout } from "@/app/auth-actions";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,6 +23,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin/orders" className="btn-outline">Pesanan</Link>
         <Link href="/admin/vouchers" className="btn-outline">Voucher</Link>
         <Link href="/admin/users" className="btn-outline">User</Link>
+        <Link href="/" className="btn-outline ml-auto">Lihat toko</Link>
+        <form action={logout}>
+          <button className="btn-outline">Logout</button>
+        </form>
       </nav>
       {children}
     </div>

@@ -27,7 +27,7 @@ export default async function CartPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-4">
-      <h1 className="title">Cart</h1>
+      <h1 className="title">Shopping Cart</h1>
       {items.length === 0 ? (
         <p className="mt-4">
           Keranjang kosong. <Link href="/products" className="underline">Lihat produk</Link>

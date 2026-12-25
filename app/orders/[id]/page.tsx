@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import PayForm from "./PayForm";
+import Link from "next/link";
 import OrderActions from "../OrderActions";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
@@ -27,7 +27,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
       </ul>
       <p>Diskon voucher: ${Number(order.discount_amount).toFixed(2)}</p>
       <p className="font-bold">Total: ${Number(order.final_price).toFixed(2)}</p>
-      {order.status === "Pending" && <PayForm id={order.id} />}
+      {order.status === "Pending" && <Link href={`/paymentOrder/${order.id}`} className="btn mt-4 block">Pay Now</Link>}
       <OrderActions id={order.id} status={order.status} />
     </main>
   );
