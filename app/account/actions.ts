@@ -40,17 +40,21 @@ export async function changePassword(_: string, f: FormData) {
   return done(error, "Password diganti.");
 }
 
-export async function addAddress(_: string, f: FormData) {
+export async function saveAddress(_: string, f: FormData) {
   const { supabase, user } = await session();
-  const { error } = await supabase.from("addresses").insert({
-    user_id: user.id,
+  const row = {
     full_name: text(f, "full_name"),
     phone: text(f, "phone"),
+    label: text(f, "label") || "Home",
     specific_address: text(f, "specific_address"),
     city: text(f, "city"),
     country: text(f, "country"),
-  });
-  return done(error, "Alamat ditambahkan.");
+  };
+  const id = text(f, "id");
+  const { error } = id
+    ? await supabase.from("addresses").update(row).eq("id", id).eq("user_id", user.id)
+    : await supabase.from("addresses").insert({ ...row, user_id: user.id });
+  return done(error);
 }
 
 export async function addressAction(f: FormData) {

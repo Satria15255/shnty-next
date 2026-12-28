@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import AccountShell from "@/components/AccountShell";
 import OrderActions from "./OrderActions";
 
 const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Completed", "Cancelled", "Expired"];
@@ -21,7 +22,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   if (error) throw new Error(error.message);
 
   return (
-    <main className="mx-auto max-w-2xl px-4">
+    <AccountShell active="orders">
+      <div className="max-w-3xl">
       <h1 className="title">Riwayat Pesanan</h1>
       <nav className="mb-6 flex gap-2 overflow-x-auto">
         {["", ...statuses].map((s) => (
@@ -55,6 +57,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           </li>
         ))}
       </ul>
-    </main>
+      </div>
+    </AccountShell>
   );
 }
