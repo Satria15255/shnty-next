@@ -49,6 +49,44 @@ export function Row({ label, children }: { label: string; children: React.ReactN
   );
 }
 
+const box = "mt-4 flex flex-col gap-3 rounded-xl border border-gray-200 p-4 font-ysabeau text-sm lg:text-lg";
+const heading = "mt-10 font-montserrat text-lg font-semibold md:text-xl";
+
+export function OrderDetails({ order }: { order: Awaited<ReturnType<typeof getMyOrder>> }) {
+  return (
+    <>
+      <p className={heading}>📦 Product Order:</p>
+      <div className="p-3"><OrderItems items={order.transaction_items} /></div>
+      <p className={heading}>🧾 Order Details:</p>
+      <div className={box}>
+        <Row label="Order ID:">{order.id}</Row>
+        <Row label="Order Time:">{dateTime(order.created_at)}</Row>
+        <Row label="Order Status:">{order.status}</Row>
+      </div>
+      <p className={heading}>👤 Contact Details:</p>
+      <div className={box}>
+        <Row label="Name :">{order.name}</Row>
+        <Row label="Address :">{order.shipping_address}</Row>
+        <Row label="Phone Number :">{order.phone_number}</Row>
+      </div>
+      <p className={heading}>💳 Payment Details:</p>
+      <div className={box}>
+        <Row label="Total Price:">{money(order.total_price)}</Row>
+        <Row label="Voucher:">{order.voucher_code ?? "Not Used"}</Row>
+        <Row label="Total Saving:">- {money(order.discount_amount)}</Row>
+        <Row label="Total Paid:">{money(order.final_price)}</Row>
+        <Row label="Payment Method:">{order.payment_method} {order.transfer_provider}</Row>
+        {order.payment_method === "Transfer" && (
+          <>
+            <Row label="Payment Status:">{order.payment_status}</Row>
+            <Row label="Paid At:">{order.paid_at ? dateTime(order.paid_at) : "-"}</Row>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
 export async function YouMightLike() {
   const products = (await getProducts()).slice(0, 4);
   return (
