@@ -31,7 +31,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
 
   const filters = (
     <form action="/products" key={JSON.stringify(sp)} className="flex flex-col gap-5 py-3 text-sm">
-      <input name="q" type="search" defaultValue={q} placeholder="Cari produk..." className="input" />
+      <input name="q" type="search" defaultValue={q} placeholder="Search products..." className="input" />
       {groups.map(([key, label, options]) => (
         <fieldset key={key}>
           <legend className="mb-2 font-semibold">{label}</legend>
@@ -45,9 +45,9 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <label className="flex gap-2"><input type="checkbox" name="discount" value="true" defaultChecked={sp.discount === "true"} className="accent-black" /> Discount</label>
       <label className="flex gap-2"><input type="checkbox" name="latest" value="true" defaultChecked={sp.latest === "true"} className="accent-black" /> New Arrival</label>
       <select name="sort" defaultValue={sort} aria-label="Urutkan" className="input">
-        <option value="">Terbaru</option>
-        <option value="low">Harga terendah</option>
-        <option value="high">Harga tertinggi</option>
+        <option value="">Newest</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
       </select>
       <button className="btn">Apply Filter</button>
       <Link href="/products" className="text-center underline">Clear All Filters</Link>
@@ -69,7 +69,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           {products.length ? (
             <ProductGrid products={products} />
           ) : (
-            <p className="py-20 text-center text-gray-600">Produk tidak tersedia. <Link href="/products" className="underline">Continue Shopping</Link></p>
+            <p className="py-20 text-center text-gray-600">No products found. <Link href="/products" className="underline">Continue Shopping</Link></p>
           )}
         </div>
       </div>

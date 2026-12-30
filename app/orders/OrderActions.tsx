@@ -12,14 +12,14 @@ export default function OrderActions({ id, status }: { id: string; status: strin
     <form
       action={action}
       onSubmit={(e) => {
-        if (canCancel && !confirm("Batalkan pesanan ini?")) e.preventDefault();
+        if (canCancel && !confirm("Cancel this order?")) e.preventDefault();
       }}
       className="mt-2"
     >
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="intent" value={canCancel ? "cancel" : "confirm"} />
       <button disabled={pending} className="btn-outline">
-        {canCancel ? "Batalkan" : "Pesanan diterima"}
+        {canCancel ? "Cancel order" : "Order received"}
       </button>
       {message && <p role="alert" className="alert">{message}</p>}
     </form>

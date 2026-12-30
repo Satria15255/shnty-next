@@ -14,7 +14,7 @@ export default function AddToCart({
   const [message, action, pending] = useActionState(addToCart, "");
   const router = useRouter();
   useEffect(() => {
-    if (!pending && message === "Masuk keranjang.") window.dispatchEvent(new Event("cart:open"));
+    if (!pending && message === "Added to cart.") window.dispatchEvent(new Event("cart:open"));
   }, [message, pending]);
   const soldOut = variants.every((v) => v.stock === 0);
 
@@ -42,7 +42,7 @@ export default function AddToCart({
         }}
       >Checkout</button>
       <button disabled={pending || soldOut} className="btn">
-        {soldOut ? "Stok habis" : pending ? "Memproses..." : "Add to cart"}
+        {soldOut ? "Sold out" : pending ? "Processing..." : "Add to cart"}
       </button>
       {message && <p role="status" className="alert">{message}</p>}
     </form>

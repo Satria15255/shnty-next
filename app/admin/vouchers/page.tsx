@@ -18,27 +18,27 @@ export default async function Vouchers() {
           <input type="hidden" name="id" value={v.id} />
           <input type="hidden" name="active" value={String(v.is_active)} />
           <p>
-            <b>{v.code}</b> · {v.discount_type === "percentage" ? `${v.discount_value}%` : `$${v.discount_value}`} · dipakai {v.used_count}
-            {v.usage_limit ? `/${v.usage_limit}` : ""} · {v.is_active ? "Aktif" : "Nonaktif"}
+            <b>{v.code}</b> · {v.discount_type === "percentage" ? `${v.discount_value}%` : `$${v.discount_value}`} · used {v.used_count}
+            {v.usage_limit ? `/${v.usage_limit}` : ""} · {v.is_active ? "Active" : "Inactive"}
           </p>
-          <button className="btn-outline">{v.is_active ? "Nonaktifkan" : "Aktifkan"}</button>
+          <button className="btn-outline">{v.is_active ? "Deactivate" : "Activate"}</button>
         </form>
       ))}
-      <ActionForm action={createVoucher} label="Buat voucher">
-        <input name="code" placeholder="Kode" required className="input" />
-        <select name="type" aria-label="Jenis diskon" className="input">
-          <option value="percentage">Persentase</option>
-          <option value="fixed">Nominal</option>
+      <ActionForm action={createVoucher} label="Create voucher">
+        <input name="code" placeholder="Code" required className="input" />
+        <select name="type" aria-label="Discount type" className="input">
+          <option value="percentage">Percentage</option>
+          <option value="fixed">Fixed amount</option>
         </select>
-        <input name="value" type="number" min="0" step="0.01" placeholder="Nilai diskon" required className="input" />
-        <input name="min" type="number" min="0" placeholder="Minimal belanja" className="input" />
-        <input name="max" type="number" min="0" placeholder="Maksimal diskon" className="input" />
-        <input name="limit" type="number" min="1" placeholder="Kuota total" className="input" />
-        <input name="perUser" type="number" min="1" placeholder="Batas per user" className="input" />
-        <label className="text-sm">Mulai<input name="start" type="date" required className="input" /></label>
-        <label className="text-sm">Berakhir<input name="end" type="date" required className="input" /></label>
+        <input name="value" type="number" min="0" step="0.01" placeholder="Discount value" required className="input" />
+        <input name="min" type="number" min="0" placeholder="Minimum purchase" className="input" />
+        <input name="max" type="number" min="0" placeholder="Maximum discount" className="input" />
+        <input name="limit" type="number" min="1" placeholder="Total usage limit" className="input" />
+        <input name="perUser" type="number" min="1" placeholder="Limit per user" className="input" />
+        <label className="text-sm">Start<input name="start" type="date" required className="input" /></label>
+        <label className="text-sm">End<input name="end" type="date" required className="input" /></label>
         <label className="text-sm">
-          Khusus produk (kosongkan untuk semua)
+          Specific products (leave empty for all)
           <select name="products" multiple className="input h-32">
             {products?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>

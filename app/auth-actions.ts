@@ -21,7 +21,7 @@ export async function register(_: string, form: FormData) {
     options: { data: { name: String(form.get("name")).trim() } },
   });
   if (error) return error.message;
-  if (!data.session) return "Cek email untuk konfirmasi akun.";
+  if (!data.session) return "Check your email to confirm your account.";
   redirect("/");
 }
 

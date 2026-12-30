@@ -21,7 +21,7 @@ async function setItem(form: FormData, add: boolean) {
 
 export async function addToCart(_: string, form: FormData) {
   const error = await setItem(form, true);
-  return error || "Masuk keranjang.";
+  return error || "Added to cart.";
 }
 
 export async function updateQuantity(_: string, form: FormData) {

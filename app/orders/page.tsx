@@ -23,7 +23,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   return (
     <AccountShell active="orders">
       <div className="max-w-3xl">
-      <h1 className="title">Riwayat Pesanan</h1>
+      <h1 className="title">Order History</h1>
       <StatusDropdown status={status} />
       {orders.length === 0 && (
         <p className="py-10 text-center">Oops!! It looks like you haven’t ordered anything yet. <Link href="/products" className="underline">View More</Link></p>
@@ -32,7 +32,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         {orders.map((o) => (
           <li key={o.id} className="panel">
             <Link href={`/orders/${o.id}`} className="underline">
-              {new Date(o.created_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" })}
+              {new Date(o.created_at).toLocaleDateString("en-GB", { timeZone: "Asia/Jakarta" })}
             </Link>
             <p>
               {o.total_products} item · ${Number(o.final_price).toFixed(2)}

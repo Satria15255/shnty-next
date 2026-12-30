@@ -16,7 +16,7 @@ export default function MobileMenu({ user, onClose }: { user: { name: string; em
       <aside onClick={(e) => e.stopPropagation()} className="flex h-full w-2/3 flex-col overflow-y-auto bg-white p-5 text-sm text-black">
         <div className="flex items-center justify-between pb-4">
           <Link href="/" onClick={onClose} className="font-moda text-xl tracking-widest md:text-4xl">SHNTY</Link>
-          <button onClick={onClose} aria-label="Tutup menu"><X size={20} /></button>
+          <button onClick={onClose} aria-label="Close menu"><X size={20} /></button>
         </div>
         {user && (
           <div className="flex items-center gap-2 pb-4">
@@ -37,8 +37,8 @@ export default function MobileMenu({ user, onClose }: { user: { name: string; em
           }}
           className="flex shrink-0 items-center rounded-2xl border border-gray-400 px-3"
         >
-          <input name="q" placeholder="Search.." aria-label="Cari produk" className="w-full py-2 outline-none" />
-          <button aria-label="Cari"><Search size={18} /></button>
+          <input name="q" placeholder="Search.." aria-label="Search products" className="w-full py-2 outline-none" />
+          <button aria-label="Search"><Search size={18} /></button>
         </form>
         <Link href="/" onClick={onClose} className="py-4">Home</Link>
         <NavDropdown onNavigate={onClose} />

@@ -18,13 +18,13 @@ export default async function AdminOrders() {
 
   return (
     <main>
-      <h1 className="title">Pesanan</h1>
+      <h1 className="title">Orders</h1>
       <ul className="flex flex-col gap-4">
         {data.map((o) => (
           <li key={o.id} className="panel">
             <p className="font-medium">{o.name} · ${Number(o.final_price).toFixed(2)}</p>
             <p className="text-sm">
-              {new Date(o.created_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" })} · {o.status} · {o.payment_status}
+              {new Date(o.created_at).toLocaleDateString("en-GB", { timeZone: "Asia/Jakarta" })} · {o.status} · {o.payment_status}
             </p>
             <p className="text-sm">{o.transaction_items.map((i) => `${i.name} (${i.size}) ×${i.quantity}`).join(", ")}</p>
             <div className="mt-3 flex gap-2">

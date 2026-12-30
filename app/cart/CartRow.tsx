@@ -33,9 +33,9 @@ export default function CartRow({ item }: { item: CartItem }) {
       <form action={action} className="flex items-center justify-self-start rounded-sm border border-gray-200 py-1 text-sm">
         <input type="hidden" name="productId" value={item.product_id} />
         <input type="hidden" name="size" value={item.size} />
-        <button name="quantity" value={item.quantity - 1} disabled={pending || item.quantity <= 1} aria-label="Kurangi" className={step}><Minus size={14} /></button>
+        <button name="quantity" value={item.quantity - 1} disabled={pending || item.quantity <= 1} aria-label="Decrease" className={step}><Minus size={14} /></button>
         <span className="px-2 md:px-4">{item.quantity}</span>
-        <button name="quantity" value={item.quantity + 1} disabled={pending} aria-label="Tambah" className={step}><Plus size={14} /></button>
+        <button name="quantity" value={item.quantity + 1} disabled={pending} aria-label="Increase" className={step}><Plus size={14} /></button>
       </form>
       <p className="hidden text-center text-lg font-semibold text-yellow-500 lg:block">${(Number(item.final_price) * item.quantity).toFixed(2)}</p>
     </li>

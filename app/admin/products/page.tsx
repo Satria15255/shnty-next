@@ -7,8 +7,8 @@ export default async function AdminProducts() {
   const products = await getProducts();
   return (
     <main>
-      <h1 className="title">Produk</h1>
-      <Link href="/admin/products/new" className="btn inline-block">Tambah produk</Link>
+      <h1 className="title">Products</h1>
+      <Link href="/admin/products/new" className="btn inline-block">Add product</Link>
       <ul className="mt-4">
         {products.map((p) => (
           <li key={p.id} className="flex items-center gap-4 border-b py-3">

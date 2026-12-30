@@ -19,7 +19,7 @@ export default function PayForm({ id }: { id: string }) {
           </button>
         ))}
       </div>
-      <p className="alert">Simulasi pembayaran. Isi dengan data karangan, bukan kartu asli.</p>
+      <p className="alert">This is a simulated payment. Use made-up details, never a real card.</p>
       {/* Tanpa atribut name: data kartu tidak pernah dikirim ke server */}
       <input placeholder="Card Name" aria-label="Card Name" required autoComplete="off" className="input" />
       <input placeholder="Card Number" aria-label="Card Number" required inputMode="numeric" maxLength={19} autoComplete="off" className="input" />
@@ -29,7 +29,7 @@ export default function PayForm({ id }: { id: string }) {
         <input placeholder="CVV" aria-label="CVV" type="password" required maxLength={4} autoComplete="off" className="input" />
       </div>
       {message && <p role="alert" className="alert">{message}</p>}
-      <button disabled={pending} className="btn">{pending ? "Memproses..." : "Pay Now"}</button>
+      <button disabled={pending} className="btn">{pending ? "Processing..." : "Pay Now"}</button>
     </form>
   );
 }

@@ -19,11 +19,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="mx-auto max-w-5xl px-4">
       <nav className="mb-6 flex flex-wrap gap-2">
         <Link href="/admin/dashboard" className="btn-outline">Dashboard</Link>
-        <Link href="/admin/products" className="btn-outline">Produk</Link>
-        <Link href="/admin/orders" className="btn-outline">Pesanan</Link>
+        <Link href="/admin/products" className="btn-outline">Products</Link>
+        <Link href="/admin/orders" className="btn-outline">Orders</Link>
         <Link href="/admin/vouchers" className="btn-outline">Voucher</Link>
         <Link href="/admin/users" className="btn-outline">User</Link>
-        <Link href="/" className="btn-outline ml-auto">Lihat toko</Link>
+        <Link href="/" className="btn-outline ml-auto">View store</Link>
         <form action={logout}>
           <button className="btn-outline">Logout</button>
         </form>

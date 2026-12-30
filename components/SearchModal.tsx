@@ -20,8 +20,8 @@ export default function SearchModal({ onClose }: { onClose: () => void }) {
         className="flex items-center gap-3 bg-white p-6 text-black"
       >
         <Search />
-        <input name="q" autoFocus placeholder="Search.." aria-label="Cari produk" className="input" />
-        <button type="button" onClick={onClose} aria-label="Tutup"><X /></button>
+        <input name="q" autoFocus placeholder="Search.." aria-label="Search products" className="input" />
+        <button type="button" onClick={onClose} aria-label="Close"><X /></button>
       </form>
     </div>
   );

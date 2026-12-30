@@ -62,16 +62,16 @@ export default function Navbar({ loggedIn, items, favorites, name, email }: { lo
         </div>
         <Link href="/" className="font-moda text-2xl tracking-[0.3em] md:text-4xl">SHNTY</Link>
         <div className="flex items-center justify-end gap-4">
-          <button aria-label="Cari produk" className="hidden lg:block" onClick={() => setPanel("search")}><Search /></button>
+          <button aria-label="Search products" className="hidden lg:block" onClick={() => setPanel("search")}><Search /></button>
           {loggedIn ? (
             <>
-              <Link href="/account" aria-label="Akun" className="md:hidden"><UserRound /></Link>
-              <button aria-label="Akun" onClick={() => setPanel("profile")} className="hidden md:block"><UserRound /></button>
+              <Link href="/account" aria-label="Account" className="md:hidden"><UserRound /></Link>
+              <button aria-label="Account" onClick={() => setPanel("profile")} className="hidden md:block"><UserRound /></button>
             </>
           ) : (
             <Link href="/login" aria-label="Login"><UserRound /></Link>
           )}
-          <Link href="/favorites" aria-label="Favorit" className="hidden lg:block"><Heart /></Link>
+          <Link href="/favorites" aria-label="Favorites" className="hidden lg:block"><Heart /></Link>
           <button onClick={() => setPanel("cart")} aria-label={`Cart, ${count} item`} className="relative hidden md:block">
             <ShoppingBag />
             {count > 0 && (

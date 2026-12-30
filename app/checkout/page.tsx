@@ -76,7 +76,7 @@ export default async function CheckoutPage({
             <p className="flex justify-between"><span>Saving</span><span>-${applied.discount.toFixed(2)}</span></p>
           </div>
         )}
-        {voucherError && <p role="alert" className="alert mt-2">Voucher tidak dipakai: {voucherError}</p>}
+        {voucherError && <p role="alert" className="alert mt-2">Voucher not applied: {voucherError}</p>}
         <p className="mt-2 flex justify-between border-t pt-2 text-lg font-semibold">
           <span>Total Price:</span>
           <span className="text-yellow-500">${(applied?.total ?? total).toFixed(2)}</span>

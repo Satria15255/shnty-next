@@ -8,7 +8,7 @@ export default async function EditProduct({ params }: { params: Promise<{ id: st
   if (product === null) notFound();
   return (
     <main>
-      <h1 className="title">{product ? "Edit produk" : "Tambah produk"}</h1>
+      <h1 className="title">{product ? "Edit product" : "Add product"}</h1>
       <ProductForm product={product} />
     </main>
   );

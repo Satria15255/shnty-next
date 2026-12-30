@@ -14,8 +14,8 @@ export default function Slider({ children, itemClass }: { children: React.ReactN
         {Children.map(children, (child) => <div className={`shrink-0 snap-start ${itemClass}`}>{child}</div>)}
       </div>
       <div className="flex justify-end gap-2">
-        <button type="button" aria-label="Sebelumnya" onClick={() => move(-1)} className={arrow}><ChevronLeft size={18} /></button>
-        <button type="button" aria-label="Berikutnya" onClick={() => move(1)} className={arrow}><ChevronRight size={18} /></button>
+        <button type="button" aria-label="Previous" onClick={() => move(-1)} className={arrow}><ChevronLeft size={18} /></button>
+        <button type="button" aria-label="Next" onClick={() => move(1)} className={arrow}><ChevronRight size={18} /></button>
       </div>
     </div>
   );

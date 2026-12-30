@@ -9,7 +9,7 @@ export default async function FavoriteButton({ productId }: { productId: string 
     <form action={toggleFavorite}>
       <input type="hidden" name="productId" value={productId} />
       <input type="hidden" name="favorite" value={String(!!data)} />
-      <button className="btn-outline w-full">{data ? "♥ Hapus dari favorit" : "♡ Tambah ke favorit"}</button>
+      <button className="btn-outline w-full">{data ? "♥ Remove from favorites" : "♡ Add to favorites"}</button>
     </form>
   );
 }

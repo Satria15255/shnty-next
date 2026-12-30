@@ -15,7 +15,7 @@ export default async function UserDetail({ params }: { params: Promise<{ id: str
       <ul className="mt-4">
         {orders?.map((o) => (
           <li key={o.id} className="border-b py-2 text-sm">
-            {new Date(o.created_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta" })} · {o.status} · ${Number(o.final_price).toFixed(2)}
+            {new Date(o.created_at).toLocaleDateString("en-GB", { timeZone: "Asia/Jakarta" })} · {o.status} · ${Number(o.final_price).toFixed(2)}
           </li>
         ))}
       </ul>

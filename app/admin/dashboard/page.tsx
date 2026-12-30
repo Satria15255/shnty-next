@@ -6,7 +6,7 @@ export default async function Dashboard() {
   if (error) throw new Error(error.message);
   const sales = data.sales as { day: string; total: number }[];
   const max = Math.max(...sales.map((s) => Number(s.total)), 1);
-  const cards = [["User", data.users], ["Produk", data.products], ["Pesanan", data.orders], ["Pendapatan", `$${Number(data.revenue).toFixed(2)}`]];
+  const cards = [["User", data.users], ["Products", data.products], ["Orders", data.orders], ["Revenue", `$${Number(data.revenue).toFixed(2)}`]];
 
   return (
     <main>
@@ -19,7 +19,7 @@ export default async function Dashboard() {
           </div>
         ))}
       </div>
-      <h2 className="mt-8 mb-3 font-moda text-2xl">Penjualan 7 hari</h2>
+      <h2 className="mt-8 mb-3 font-moda text-2xl">Sales, last 7 days</h2>
       <ul className="panel flex flex-col gap-2 text-sm">
         {sales.map((s) => (
           <li key={s.day} className="grid grid-cols-[6rem_1fr_5rem] items-center gap-2">

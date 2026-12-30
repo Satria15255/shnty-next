@@ -27,19 +27,19 @@ export default function CardActions({
         <form action={toggleFavorite}>
           <input type="hidden" name="productId" value={id} />
           <input type="hidden" name="favorite" value={String(favorite)} />
-          <button className={round} aria-label={favorite ? "Hapus dari favorit" : "Tambah ke favorit"} aria-pressed={favorite}>
+          <button className={round} aria-label={favorite ? "Remove from favorites" : "Add to favorites"} aria-pressed={favorite}>
             <Heart size={18} fill={favorite ? "currentColor" : "none"} />
           </button>
         </form>
-        <Link href={`/products/${id}`} className={round} aria-label="Lihat produk"><Search size={18} /></Link>
-        <button className={round} aria-label="Beli" onClick={() => setOpen(true)}><ShoppingBag size={18} /></button>
+        <Link href={`/products/${id}`} className={round} aria-label="View product"><Search size={18} /></Link>
+        <button className={round} aria-label="Buy" onClick={() => setOpen(true)}><ShoppingBag size={18} /></button>
       </div>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setOpen(false)}>
           <div role="dialog" aria-label={name} onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-xl bg-white p-5 text-black">
             <div className="mb-4 flex justify-between gap-3">
               <p className="font-medium">{name}</p>
-              <button onClick={() => setOpen(false)} aria-label="Tutup"><X /></button>
+              <button onClick={() => setOpen(false)} aria-label="Close"><X /></button>
             </div>
             <AddToCart productId={id} variants={variants} />
           </div>

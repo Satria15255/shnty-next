@@ -11,7 +11,7 @@ async function session() {
   return { supabase, user: data.user };
 }
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim().slice(0, 200);
-const done = (error: { message: string } | null, ok = "Tersimpan.") => {
+const done = (error: { message: string } | null, ok = "Saved.") => {
   revalidatePath("/account");
   return error?.message ?? ok;
 };
@@ -28,16 +28,16 @@ export async function saveProfile(_: string, f: FormData) {
 export async function changePassword(_: string, f: FormData) {
   const { supabase, user } = await session();
   const password = String(f.get("password"));
-  if (password.length < 8) return "Password baru minimal 8 karakter.";
+  if (password.length < 8) return "New password must be at least 8 characters.";
   // pastikan yang mengganti tahu password lama
   const check = await supabase.auth.signInWithPassword({
     email: user.email!,
     password: String(f.get("current")),
   });
-  if (check.error) return "Password lama salah.";
+  if (check.error) return "Current password is incorrect.";
   const { error } = await supabase.auth.updateUser({ password });
   if (!error) await supabase.auth.signOut({ scope: "others" });
-  return done(error, "Password diganti.");
+  return done(error, "Password changed.");
 }
 
 export async function saveAddress(_: string, f: FormData) {

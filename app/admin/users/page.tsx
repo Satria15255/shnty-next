@@ -11,7 +11,7 @@ export default async function Users() {
       <ul>
         {data.map((u) => (
           <li key={u.id} className="border-b py-3">
-            <Link href={`/admin/users/${u.id}`} className="font-medium underline">{u.name || "(tanpa nama)"}</Link>
+            <Link href={`/admin/users/${u.id}`} className="font-medium underline">{u.name || "(no name)"}</Link>
             <p className="text-sm">{u.role} · {u.phone_number || "-"} · {u.total_orders} pesanan</p>
           </li>
         ))}

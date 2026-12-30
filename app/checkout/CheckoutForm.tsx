@@ -56,12 +56,12 @@ export default function CheckoutForm({
       <input type="hidden" name="size" value={size ?? ""} />
       {addresses.length > 0 && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-semibold">Alamat pengiriman</legend>
+          <legend className="mb-2 font-semibold">Shipping address</legend>
           {addresses.map((a) => (
             <label key={a.id} className={option(selected === a.id)}>
               <input type="radio" checked={selected === a.id} onChange={() => choose(a)} className="accent-black" />
               <span>
-                <b>{a.label || "Alamat"}{a.isDefault && " (Default)"}</b>
+                <b>{a.label || "Address"}{a.isDefault && " (Default)"}</b>
                 <br />{a.name} · {a.phone}
                 <br />{a.address}
               </span>
@@ -69,33 +69,33 @@ export default function CheckoutForm({
           ))}
           <label className={option(selected === "new")}>
             <input type="radio" checked={selected === "new"} onChange={() => choose()} className="accent-black" />
-            <span>Gunakan alamat lain</span>
+            <span>Use a different address</span>
           </label>
         </fieldset>
       )}
-      <input {...field("name")} placeholder="Nama penerima" required />
-      <input {...field("phone")} placeholder="Nomor telepon" required />
+      <input {...field("name")} placeholder="Recipient name" required />
+      <input {...field("phone")} placeholder="Phone number" required />
       {selected === "new" ? (
-        <textarea {...field("address")} placeholder="Alamat lengkap" required />
+        <textarea {...field("address")} placeholder="Full address" required />
       ) : (
         <input type="hidden" name="address" value={v.address} />
       )}
-      <select {...field("shipping")} aria-label="Kurir">
+      <select {...field("shipping")} aria-label="Courier">
         <option>JNE</option>
         <option>JNT</option>
         <option>TIKI</option>
       </select>
-      <select {...field("payment")} aria-label="Pembayaran">
+      <select {...field("payment")} aria-label="Payment method">
         <option>Cash on Delivery</option>
         <option>Transfer</option>
       </select>
       <div className="flex gap-2">
-        <input {...field("voucher")} placeholder="Kode voucher (opsional)" />
+        <input {...field("voucher")} placeholder="Voucher code (optional)" />
         <button type="button" className="btn-outline" onClick={applyVoucher}>Apply</button>
       </div>
-      <textarea {...field("message")} placeholder="Catatan (opsional)" />
+      <textarea {...field("message")} placeholder="Note (optional)" />
       {message && <p role="alert" className="alert">{message}</p>}
-      <button disabled={pending} className="btn">{pending ? "Memproses..." : "Buat pesanan"}</button>
+      <button disabled={pending} className="btn">{pending ? "Processing..." : "Place order"}</button>
     </form>
   );
 }

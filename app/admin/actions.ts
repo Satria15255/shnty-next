@@ -15,7 +15,7 @@ async function admin() {
 async function uploadImage(file: File) {
   const { CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 4_000_000)
-    throw new Error("Gambar harus JPG, PNG, atau WEBP, maksimal 4 MB");
+    throw new Error("Image must be JPG, PNG, or WEBP, up to 4 MB");
   const timestamp = String(Math.floor(Date.now() / 1000));
   const body = new FormData();
   body.set("file", file);
@@ -23,7 +23,7 @@ async function uploadImage(file: File) {
   body.set("timestamp", timestamp);
   body.set("signature", createHash("sha1").update(`timestamp=${timestamp}${secret}`).digest("hex"));
   const res = await fetch(`https://api.cloudinary.com/v1_1/${cloud}/image/upload`, { method: "POST", body });
-  if (!res.ok) throw new Error("Upload gambar gagal");
+  if (!res.ok) throw new Error("Image upload failed");
   return (await res.json()).secure_url as string;
 }
 
@@ -35,7 +35,7 @@ export async function saveProduct(_: string, f: FormData) {
   const stock: Record<string, number> = {};
   for (const part of text("stock").split(",").filter((p) => p.trim())) {
     const [size, qty] = part.split(":").map((s) => s.trim());
-    if (!size || !/^\d+$/.test(qty ?? "")) return "Format stok: S:10, M:5";
+    if (!size || !/^\d+$/.test(qty ?? "")) return "Stock format: S:10, M:5";
     stock[size.toUpperCase()] = Number(qty);
   }
 
@@ -55,7 +55,7 @@ export async function saveProduct(_: string, f: FormData) {
   } catch (e) {
     return (e as Error).message;
   }
-  if (!id && !row.image) return "Gambar wajib diisi";
+  if (!id && !row.image) return "An image is required";
 
   const query = id ? supabase.from("products").update(row).eq("id", id) : supabase.from("products").insert(row);
   const { data, error } = await query.select("id").single();

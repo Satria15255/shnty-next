@@ -17,8 +17,8 @@ export async function createVoucher(_: string, f: FormData) {
   const num = (k: string) => (text(k) ? Number(text(k)) : null);
   const type = text("type");
   const value = Number(text("value"));
-  if (type === "percentage" && value > 100) return "Persentase maksimal 100";
-  if (text("end") < text("start")) return "Tanggal akhir harus setelah tanggal mulai";
+  if (type === "percentage" && value > 100) return "Percentage cannot exceed 100";
+  if (text("end") < text("start")) return "End date must be after the start date";
   const products = f.getAll("products").map(String);
 
   const { data, error } = await supabase
@@ -43,7 +43,7 @@ export async function createVoucher(_: string, f: FormData) {
     if (res.error) return res.error.message;
   }
   revalidatePath("/admin/vouchers");
-  return "Voucher dibuat.";
+  return "Voucher created.";
 }
 
 export async function toggleVoucher(f: FormData) {
