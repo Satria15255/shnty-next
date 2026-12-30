@@ -1,4 +1,12 @@
-import { ChevronRight, CircleCheck, CircleUserRound, Package, PackageCheck, Truck, Wallet } from "lucide-react";
+import {
+  ChevronRight,
+  CircleCheck,
+  CircleUserRound,
+  Package,
+  PackageCheck,
+  Truck,
+  Wallet,
+} from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -33,29 +41,44 @@ export default async function MyAccountPage() {
       <section className={`${card} flex items-center gap-4`}>
         <CircleUserRound size={56} />
         <div className="min-w-0">
-          <h1 className="font-montserrat text-2xl font-semibold">{profile?.name || "User"}</h1>
+          <h1 className="font-montserrat text-2xl font-semibold">
+            {profile?.name || "User"}
+          </h1>
           <p className="flex items-center gap-1 text-sm break-all text-gray-500">
-            {String(auth.claims.email ?? "")} <CircleCheck size={15} className="shrink-0 text-green-700" />
+            {String(auth.claims.email ?? "")}{" "}
+            <CircleCheck size={15} className="shrink-0 text-green-700" />
           </p>
         </div>
       </section>
       <section className={card}>
         <div className="mb-4 flex justify-between border-b border-gray-300 pb-3 text-xs">
           <h2 className="font-semibold">My Orders</h2>
-          <Link href="/orders" className="text-gray-600 underline">View All</Link>
+          <Link href="/orders" className="text-gray-600 underline">
+            View All
+          </Link>
         </div>
         <div className="grid grid-cols-4 gap-3 text-center">
           {statuses.map(([title, status, Icon]) => (
-            <Link key={status} href={`/orders?status=${status}`} className="flex flex-col items-center gap-2">
+            <Link
+              key={status}
+              href={`/orders?status=${status}`}
+              className="flex flex-col items-center gap-2"
+            >
               <Icon size={32} />
               <span className="text-sm">{title}</span>
-              <span className="text-xs">{orders?.filter((o) => o.status === status).length ?? 0}</span>
+              <span className="text-xs">
+                {orders?.filter((o) => o.status === status).length ?? 0}
+              </span>
             </Link>
           ))}
         </div>
       </section>
       {menu.map(([label, href]) => (
-        <Link key={href} href={href} className={`${card} flex items-center justify-between text-sm`}>
+        <Link
+          key={href}
+          href={href}
+          className={`${card} flex items-center justify-between text-sm`}
+        >
           {label} <ChevronRight size={18} />
         </Link>
       ))}

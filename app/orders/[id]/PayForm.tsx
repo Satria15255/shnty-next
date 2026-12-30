@@ -14,7 +14,9 @@ export default function PayForm({ id }: { id: string }) {
       <p className="text-lg font-semibold">Payment Method</p>
       <div className="grid grid-cols-2 gap-2">
         {["Visa", "Mastercard"].map((p) => (
-          <button key={p} type="button" aria-pressed={p === provider} onClick={() => setProvider(p)} className={p === provider ? "btn" : "btn-outline"}>{p}</button>
+          <button key={p} type="button" aria-label={p} aria-pressed={p === provider} onClick={() => setProvider(p)} className={`flex h-16 cursor-pointer items-center justify-center rounded-md border bg-white transition ${p === provider ? "border-black ring-2 ring-black" : "border-gray-300 hover:border-black"}`}>
+            <img src={`/logo/${p.toLowerCase()}.svg`} alt="" className="h-8 w-20 object-contain" />
+          </button>
         ))}
       </div>
       <p className="alert">Simulasi pembayaran. Isi dengan data karangan, bukan kartu asli.</p>

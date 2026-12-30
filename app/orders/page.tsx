@@ -2,9 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountShell from "@/components/AccountShell";
+import StatusDropdown from "./StatusDropdown";
 import OrderActions from "./OrderActions";
-
-const statuses = ["Pending", "Processing", "Shipped", "Delivered", "Completed", "Cancelled", "Expired"];
 
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status } = await searchParams;
@@ -25,11 +24,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
     <AccountShell active="orders">
       <div className="max-w-3xl">
       <h1 className="title">Riwayat Pesanan</h1>
-      <nav className="mb-6 flex gap-2 overflow-x-auto">
-        {["", ...statuses].map((s) => (
-          <Link key={s} href={s ? `/orders?status=${s}` : "/orders"} className={(status ?? "") === s ? "btn !py-2" : "btn-outline"}>{s || "All"}</Link>
-        ))}
-      </nav>
+      <StatusDropdown status={status} />
       {orders.length === 0 && (
         <p className="py-10 text-center">Oops!! It looks like you haven’t ordered anything yet. <Link href="/products" className="underline">View More</Link></p>
       )}
