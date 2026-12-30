@@ -3,6 +3,7 @@
 import { Heart, Search, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { useFavoriteIds } from "@/lib/favorites-store";
 import AddToCart from "@/app/products/[id]/AddToCart";
 import { toggleFavorite } from "@/app/favorites/actions";
@@ -34,7 +35,8 @@ export default function CardActions({
         <Link href={`/products/${id}`} className={round} aria-label="View product"><Search size={18} /></Link>
         <button className={round} aria-label="Buy" onClick={() => setOpen(true)}><ShoppingBag size={18} /></button>
       </div>
-      {open && (
+      {/* portal: pop-up tidak boleh terpotong oleh carousel yang memakai transform */}
+      {open && createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setOpen(false)}>
           <div role="dialog" aria-label={name} onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-xl bg-white p-5 text-black">
             <div className="mb-4 flex justify-between gap-3">
@@ -43,7 +45,8 @@ export default function CardActions({
             </div>
             <AddToCart productId={id} variants={variants} />
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
