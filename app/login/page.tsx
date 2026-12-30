@@ -10,7 +10,10 @@ export default function LoginPage() {
 
   return (
     <AuthShell image="/homeSection/discover1.webp" className="h-screen">
-      <form action={action} className="flex w-full max-w-sm flex-col gap-3">
+      <form
+        action={action}
+        className="flex w-full max-w-sm flex-col justify-center items-center gap-3"
+      >
         <h1 className="font-moda text-4xl">Login</h1>
         <p className="mb-4 text-sm text-gray-500">
           Masuk untuk melanjutkan belanja.
@@ -34,7 +37,7 @@ export default function LoginPage() {
             {message}
           </p>
         )}
-        <button disabled={pending} className="btn">
+        <button disabled={pending} className="btn w-full">
           {pending ? "Memproses..." : "Login"}
         </button>
         <p className="text-center text-sm">

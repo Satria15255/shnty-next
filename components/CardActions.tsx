@@ -3,6 +3,7 @@
 import { Heart, Search, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { useFavoriteIds } from "@/lib/favorites-store";
 import AddToCart from "@/app/products/[id]/AddToCart";
 import { toggleFavorite } from "@/app/favorites/actions";
 
@@ -18,13 +19,17 @@ export default function CardActions({
   variants: { size: string; stock: number }[];
 }) {
   const [open, setOpen] = useState(false);
+  const favorite = useFavoriteIds().includes(id);
 
   return (
     <>
       <div className="absolute inset-x-0 bottom-3 flex justify-center gap-3 transition md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
         <form action={toggleFavorite}>
           <input type="hidden" name="productId" value={id} />
-          <button className={round} aria-label="Tambah ke favorit"><Heart size={18} /></button>
+          <input type="hidden" name="favorite" value={String(favorite)} />
+          <button className={round} aria-label={favorite ? "Hapus dari favorit" : "Tambah ke favorit"} aria-pressed={favorite}>
+            <Heart size={18} fill={favorite ? "currentColor" : "none"} />
+          </button>
         </form>
         <Link href={`/products/${id}`} className={round} aria-label="Lihat produk"><Search size={18} /></Link>
         <button className={round} aria-label="Beli" onClick={() => setOpen(true)}><ShoppingBag size={18} /></button>

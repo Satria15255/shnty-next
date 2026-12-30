@@ -3,9 +3,9 @@ import Link from "next/link";
 import CardActions from "./CardActions";
 import { formatPrice, getPrice, type Product } from "@/lib/products";
 
-export default function ProductGrid({ products }: { products: Product[] }) {
+export default function ProductGrid({ products, single }: { products: Product[]; single?: boolean }) {
   return (
-    <div className="grid w-full grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+    <div className={single ? "w-full" : "grid w-full grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4"}>
       {products.map((p) => {
         const { percent, final } = getPrice(p);
         return (

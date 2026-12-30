@@ -8,6 +8,8 @@ export type CartItem = {
   product_id: string;
   size: string;
   quantity: number;
+  price: number;
+  discount_percent: number;
   final_price: number;
   products: { name: string; image: string };
 };
@@ -19,7 +21,7 @@ export default async function CartPage() {
 
   const { data, error } = await supabase
     .from("cart_items")
-    .select("id, product_id, size, quantity, final_price, products(name, image)")
+    .select("id, product_id, size, quantity, price, discount_percent, final_price, products(name, image)")
     .order("id");
   if (error) throw new Error(error.message);
   const items = data as unknown as CartItem[];

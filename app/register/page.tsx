@@ -9,8 +9,14 @@ export default function RegisterPage() {
   const [message, action, pending] = useActionState(register, "");
 
   return (
-    <AuthShell image="/homeSection/discover2.webp" className="h-screen">
-      <form action={action} className="flex w-full max-w-sm flex-col gap-3">
+    <AuthShell
+      image="/homeSection/discover2.webp"
+      className="h-screen flex flex-col justify-around"
+    >
+      <form
+        action={action}
+        className="flex w-full items-center max-w-sm flex-col gap-3"
+      >
         <h1 className="font-moda text-4xl">Get Started Now!</h1>
         <p className="mb-4 text-sm text-gray-500">
           Buat akun untuk mulai belanja.
@@ -36,7 +42,7 @@ export default function RegisterPage() {
             {message}
           </p>
         )}
-        <button disabled={pending} className="btn">
+        <button disabled={pending} className="btn w-full">
           {pending ? "Memproses..." : "Register"}
         </button>
         <p className="text-center text-sm">

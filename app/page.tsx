@@ -1,4 +1,7 @@
 import Link from "next/link";
+import CallAction from "@/components/CallAction";
+import Slider from "@/components/Slider";
+import Reveal from "@/components/Reveal";
 import Countdown from "@/components/Countdown";
 import ProductGrid from "@/components/ProductGrid";
 import { getPrice, getProducts } from "@/lib/products";
@@ -29,7 +32,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="px-2 py-12">
+      <Reveal><section className="px-2 py-12">
         <div className="text-center">
           <h2 className="text-lg font-semibold lg:text-3xl">Featured Collection</h2>
           <p className="text-sm text-gray-500">Explore styles that reflect your unique identity.</p>
@@ -42,9 +45,9 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
+      </section></Reveal>
 
-      <section className="grid gap-4 px-2 py-16 md:grid-cols-2">
+      <Reveal><section className="grid gap-4 px-2 py-16 md:grid-cols-2">
         {discover.map(([img, title, href]) => (
           <div key={img} className="relative h-80 xl:h-[30rem]">
             <img src={`/homeSection/${img}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -57,19 +60,21 @@ export default async function HomePage() {
             </div>
           </div>
         ))}
-      </section>
+      </section></Reveal>
 
       {best.length > 0 && (
-        <section className="mx-auto mb-12 px-2 md:px-7 2xl:max-w-4/5">
+        <Reveal><section className="mx-auto mb-12 px-2 md:px-7 2xl:max-w-4/5">
           <header className="flex items-center justify-between py-4">
             <h2 className="border-b border-yellow-600 py-2 font-montserrat font-semibold lg:text-2xl">Best Deals</h2>
             <Link href="/products" className="border-b font-ysabeau text-gray-700">View Collection</Link>
           </header>
-          <ProductGrid products={best} />
-        </section>
+          <Slider itemClass="w-1/2 md:w-1/3 lg:w-1/4">
+            {best.map((b) => <ProductGrid key={b.id} products={[b]} single />)}
+          </Slider>
+        </section></Reveal>
       )}
 
-      <section className="flex flex-col xl:flex-row">
+      <Reveal><section className="flex flex-col xl:flex-row">
         <div className="relative h-[36rem] flex-1">
           <img src="/homeSection/discountImage.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-black/40 p-4 text-center text-white">
@@ -81,21 +86,23 @@ export default async function HomePage() {
           </div>
         </div>
         {discounted.length > 0 && (
-          <aside className="hidden w-1/3 bg-[#F1EEEA] p-4 xl:block">
+          <aside className="hidden w-1/3 bg-[#F1EEEA] p-4 xl:block min-w-0">
             <p className="border-b border-gray-400 pb-3 text-lg text-gray-700">Other Discount Products</p>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              {discounted.slice(0, 4).map((p) => (
-                <Link key={p.id} href={`/products/${p.id}`}>
-                  <img src={p.image} alt={p.name} loading="lazy" className="h-48 w-full object-cover" />
-                  <p className="mt-1 text-sm">{p.name}</p>
-                </Link>
-              ))}
+            <div className="mt-4">
+              <Slider itemClass="w-1/2">
+                {discounted.map((p) => (
+                  <Link key={p.id} href={`/products/${p.id}`}>
+                    <img src={p.image} alt={p.name} loading="lazy" className="h-72 w-full object-cover" />
+                    <p className="mt-1 text-sm">{p.name}</p>
+                  </Link>
+                ))}
+              </Slider>
             </div>
           </aside>
         )}
-      </section>
+      </section></Reveal>
 
-      <section className="px-2 pt-12 pb-8 2xl:mx-auto 2xl:max-w-4/5">
+      <Reveal><section className="px-2 pt-12 pb-8 2xl:mx-auto 2xl:max-w-4/5">
         <header className="mb-4 text-center">
           <h2 className="text-lg font-semibold lg:text-3xl">New Arrivals</h2>
           <p className="text-sm text-gray-500 lg:text-lg">Discover the latest pieces, curated for your everyday style.</p>
@@ -104,14 +111,16 @@ export default async function HomePage() {
         <p className="py-4 text-center">
           <Link href="/products" className="border-b border-gray-700 font-ysabeau text-gray-700">View All</Link>
         </p>
-      </section>
+      </section></Reveal>
 
-      <section className="flex min-h-120 flex-col items-center justify-center gap-4 px-4 text-center">
+      <Reveal><CallAction /></Reveal>
+
+      <Reveal><section className="flex min-h-120 flex-col items-center justify-center gap-4 px-4 text-center">
         <h2 className="text-6xl">Join Us!</h2>
         <p className="max-w-2xl text-sm">Receive news on the latest releases and exclusive offers directly in your email, and get early access to new collections and member-only promotions.</p>
         <input type="email" placeholder="Our Email..." aria-label="Email" className="input !w-4/5 max-w-md" />
         <button type="button" className="btn">Subscribe</button>
-      </section>
+      </section></Reveal>
     </main>
   );
 }

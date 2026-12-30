@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import CallAction from "@/components/CallAction";
 import ProductGrid from "@/components/ProductGrid";
 import { formatPrice, getPrice, getProduct, getProducts } from "@/lib/products";
 import FavoriteButton from "@/app/favorites/FavoriteButton";
@@ -39,6 +40,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         </details>
       </div>
       </div>
+      <div className="mt-16"><CallAction /></div>
       {related.length > 0 && (
         <section className="mt-16">
           <h2 className="title">Might You Like</h2>
