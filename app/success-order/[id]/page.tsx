@@ -1,3 +1,4 @@
+import Steps from "@/components/Steps";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { dateTime, getMyOrder, money, OrderItems, Row, YouMightLike } from "@/lib/orders";
@@ -19,6 +20,9 @@ export default async function SuccessOrder({ params }: { params: Promise<{ id: s
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-4 p-4 md:pt-10">
+      {!["Cancelled", "Expired"].includes(order.status) && (
+        <Steps method={order.payment_method} current={unpaid ? 3 : "done"} />
+      )}
       <div className="flex flex-col items-center gap-3 text-center">
         <CircleCheck className="h-20 w-20 text-green-600 md:h-28 md:w-28" />
         <h1 className="font-montserrat text-lg font-semibold text-green-600 md:pb-6 md:text-3xl">Your Order is Confirmed! 🎉</h1>

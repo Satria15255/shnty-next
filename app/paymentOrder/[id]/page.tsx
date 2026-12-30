@@ -1,3 +1,4 @@
+import Steps from "@/components/Steps";
 import { redirect } from "next/navigation";
 import Countdown from "@/components/Countdown";
 import PayForm from "@/app/orders/[id]/PayForm";
@@ -9,6 +10,7 @@ export default async function PaymentOrder({ params }: { params: Promise<{ id: s
 
   return (
     <main className="mx-auto max-w-7xl p-4 md:pt-10">
+      <Steps method="Transfer" current={3} />
       <h1 className="py-8 text-center font-montserrat text-xl font-semibold lg:text-4xl">Complete Your Payment 💳</h1>
       <div className="flex flex-col gap-6 md:flex-row">
         <section className="w-full md:w-1/2 lg:w-3/5">

@@ -1,3 +1,4 @@
+import Steps from "@/components/Steps";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -10,6 +11,7 @@ export default async function PaymentSuccess({ params }: { params: Promise<{ id:
 
   return (
     <main className="mx-auto max-w-7xl p-4 md:pt-10">
+      <Steps method={order.payment_method} current="done" />
       <header className="flex flex-col items-center pt-4 text-center font-ysabeau">
         <div className="rounded-full bg-green-100 p-6">
           <div className="rounded-full bg-green-200 p-6"><CircleCheck className="h-20 w-20 text-green-600" /></div>
