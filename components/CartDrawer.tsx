@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { removeItem, updateQuantity } from "@/app/cart/actions";
 import type { CartItem } from "@/app/cart/page";
+import SmoothArea from "./SmoothArea";
 
 function Item({ item }: { item: CartItem }) {
   const [message, action, pending] = useActionState(updateQuantity, "");
@@ -53,12 +54,13 @@ export default function CartDrawer({ items, onClose }: { items: CartItem[]; onCl
 
   return (
     <div className="fixed inset-0 z-[60] flex justify-end bg-black/20" onClick={onClose}>
-      <aside role="dialog" aria-label="Cart" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-white text-black md:w-1/2 lg:w-2/5 xl:w-1/4">
+      <aside role="dialog" aria-label="Cart" onClick={(e) => e.stopPropagation()} className="flex h-full w-full flex-col bg-white text-black transition-transform duration-300 ease-out starting:translate-x-full md:w-1/2 lg:w-2/5 xl:w-1/4">
         <header className="grid grid-cols-[2rem_1fr_2rem] items-center border-b border-gray-400 p-5">
           <button onClick={onClose} aria-label="Close" className="cursor-pointer text-gray-600 hover:text-black"><X /></button>
           <p className="text-center font-semibold lg:text-2xl">Your cart</p>
         </header>
-        <div className="flex-1 overflow-y-auto p-3 lg:p-6">
+        <SmoothArea className="flex-1">
+          <div className="p-3 lg:p-6">
           {items.length === 0 ? (
             <div className="flex flex-col items-center gap-4 pt-10 text-center">
               <ShoppingBasket className="h-24 w-24 text-gray-300" />
@@ -69,7 +71,8 @@ export default function CartDrawer({ items, onClose }: { items: CartItem[]; onCl
           ) : (
             <ul>{items.map((i) => <Item key={i.id} item={i} />)}</ul>
           )}
-        </div>
+          </div>
+        </SmoothArea>
         <div className="border-t border-gray-400 p-4 pb-6">
           <div className="flex justify-between">
             <div>

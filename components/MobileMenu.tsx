@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { logout } from "@/app/auth-actions";
 import NavDropdown from "./NavDropdown";
+import SmoothArea from "./SmoothArea";
 
 export default function MobileMenu({ user, onClose }: { user: { name: string; email: string } | null; onClose: () => void }) {
   const router = useRouter();
@@ -13,7 +14,9 @@ export default function MobileMenu({ user, onClose }: { user: { name: string; em
 
   return (
     <div className="fixed inset-0 z-50 flex bg-black/20 lg:hidden" onClick={onClose}>
-      <aside onClick={(e) => e.stopPropagation()} className="flex h-full w-2/3 flex-col overflow-y-auto bg-white p-5 text-sm text-black">
+      <aside onClick={(e) => e.stopPropagation()} className="flex h-full w-2/3 flex-col bg-white text-sm text-black transition-transform duration-300 ease-out starting:-translate-x-full">
+        <SmoothArea className="flex-1">
+        <div className="flex flex-col p-5">
         <div className="flex items-center justify-between pb-4">
           <Link href="/" onClick={onClose} className="font-moda text-xl tracking-widest md:text-4xl">SHNTY</Link>
           <button onClick={onClose} aria-label="Close menu"><X size={20} /></button>
@@ -50,6 +53,8 @@ export default function MobileMenu({ user, onClose }: { user: { name: string; em
             <button className={`${link} w-full cursor-pointer text-left text-red-500`}>Logout</button>
           </form>
         )}
+        </div>
+        </SmoothArea>
       </aside>
     </div>
   );

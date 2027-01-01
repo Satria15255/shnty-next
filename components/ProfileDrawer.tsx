@@ -18,7 +18,7 @@ export default function ProfileDrawer({ name, onClose }: { name: string; onClose
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-end bg-black/10" onClick={onClose}>
-      <div role="dialog" aria-label="Menu akun" onClick={(e) => e.stopPropagation()} className="mt-24 mr-4 w-1/2 min-w-48 rounded-3xl bg-white p-5 text-black shadow-xl md:mr-10 md:w-56 lg:w-72">
+      <div role="dialog" aria-label="Menu akun" onClick={(e) => e.stopPropagation()} className="mt-24 mr-4 w-1/2 min-w-48 rounded-3xl bg-white p-5 text-black shadow-xl transition duration-200 ease-out starting:translate-y-2 starting:opacity-0 md:mr-10 md:w-56 lg:w-72">
         <div className="flex justify-center py-2">
           <CircleUserRound size={50} />
         </div>
